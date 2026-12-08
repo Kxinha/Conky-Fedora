@@ -1,6 +1,6 @@
 [Unit]
 Description=Conky panel tray control
-Documentation=https://github.com/gabrielmf1998/Conky-Fedora
+Documentation=https://github.com/Kxinha/Conky-Fedora
 PartOf=graphical-session.target
 After=graphical-session.target
 

@@ -7,7 +7,7 @@ Release:        1%{?dist}
 Summary:        Dense Conky system panel with a tray control icon
 
 License:        MIT
-URL:            https://github.com/gabrielmf1998/Conky-Fedora
+URL:            https://github.com/Kxinha/Conky-Fedora
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch
