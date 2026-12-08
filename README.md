@@ -1,16 +1,12 @@
 # Conky Fedora
 
-Painel de monitoramento em Conky para **Fedora Rawhide + KDE Plasma (Wayland)**, denso e
-em inglês, com fonte bitmap pequena. Feito para caber inteiro numa tela 1080p sem cortar.
+A dense Conky monitoring panel for **Fedora Rawhide + KDE Plasma (Wayland)**, in English with a small bitmap font, designed to fit entirely on a 1080p screen without clipping.
 
-Cobre CPU (barra por thread e consumo em watts), GPU NVIDIA, memória, VRM/placa,
-armazenamento com modelo real dos discos, bateria de headset sem fio e uma seção de rede
-detalhada.
+It covers the CPU (per-thread bars and power draw in watts), NVIDIA GPU, memory, VRM/motherboard, storage with the real disk models, wireless headset battery and a detailed network section.
 
-Junto vai um **ícone de bandeja** para ligar, desligar e agendar o painel — com sete
-estilos de ícone e nove esquemas de cor.
+It ships with a **tray icon** to start, stop and schedule the panel, with seven icon styles and nine color schemes.
 
-![estilos do tray](assets/tray-styles.png)
+![tray styles](assets/tray-styles.png)
 
 ```
 fedora            Linux 7.3.0-0.rc0.260819gbd5f485f3f02.5.fc46 on x86_64
@@ -22,16 +18,16 @@ AMD Ryzen 7 9800X3D                                          gov epp
 Usage    1%   ▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 Freq     5.38 GHz    Boost 5.46 GHz    Temp 50°C    Fans 1510/1500
 Ctx/s    19214       Intr/s 7717       Power 37.3W  Load 0.12 0.93 0.98
-[  gráfico de uso da CPU, gradiente roxo                             ]
+[  CPU usage graph, purple gradient                                  ]
 00▓▓░ 01▓░░ 02▓▓░ 03░░░ 04▓░░ 05░░░ 06▓░░ 07░░░
 08░░░ 09▓░░ 10░░░ 11▓▓░ 12░░░ 13▓░░ 14░░░ 15░░░
 By CPU            PID       CPU%     MEM%      RES
 ...
 ```
 
-## Instalação
+## Installation
 
-### Fedora / Fedora KDE, Nobara e outras distros RPM
+### Fedora / Fedora KDE, Nobara and other RPM distros
 
 ```bash
 sudo dnf install ./conky-fedora-panel-1.1.0-1.fc46.noarch.rpm
@@ -45,93 +41,81 @@ sudo pacman -U ./conky-fedora-panel-1.1.0-1-any.pkg.tar.zst
 systemctl --user enable --now conky-panel-tray
 ```
 
-Ou pela receita, que é a rota canônica no Arch:
+Or build from the recipe, the canonical route on Arch:
 
 ```bash
 cd packaging/arch && makepkg -si
 ```
 
-Os pacotes **não** se auto-habilitam: são unidades de sessão, por usuário. Suba o tray com
-a linha acima e ligue o painel pelo menu dele — ou, se preferir sem bandeja:
+The packages do **not** enable themselves: they are per-user session units. Start the tray with the line above and turn the panel on from its menu, or, if you'd rather skip the tray:
 
 ```bash
 systemctl --user enable --now conky-fedora-panel
 ```
 
-### Sem pacote: instalar da fonte
+### Without a package: install from source
 
 ```bash
-./install.sh              # instala em ~/.config e ~/.local, sem root
+./install.sh              # installs into ~/.config and ~/.local, no root
 ./install.sh --remove
 ```
 
-### Gerando os pacotes
+### Building the packages
 
 ```bash
-./packaging/build-packages.sh     # escreve dist/*.rpm e dist/*.pkg.tar.zst
+./packaging/build-packages.sh     # writes dist/*.rpm and dist/*.pkg.tar.zst
 ```
 
-Precisa de `rpmbuild` para o RPM. O pacote do Arch é montado com `bsdtar` + `zstd`, para
-poder sair de uma máquina que não é Arch; o `PKGBUILD` continua sendo a receita oficial.
+The RPM needs `rpmbuild`. The Arch package is assembled with `bsdtar` + `zstd` so it can be built on a non-Arch machine; the `PKGBUILD` remains the official recipe.
 
-## O ícone de bandeja
-
-| | |
-|---|---|
-| **Painel** | liga e desliga, e o ícone reflete o estado — nos estilos de onda a linha fica reta quando está parado |
-| **Reiniciar painel** | depois de editar a config |
-| **Iniciar no login** | dois interruptores separados, um para o painel e um para o próprio tray |
-| **Ícone** | sete estilos: onda, cartão, ponteiro, barras, chip, pulso, ponto |
-| **Cor** | nove esquemas |
-| **Editar config** | abre `~/.config/conky/pride/pride.conf` no teu editor |
-| **Restaurar config** | volta para a versão do pacote, guardando a tua como `.bak` |
-| **Ligar leitura de consumo da CPU** | instala a regra udev do RAPL, via `pkexec` — só aparece quando falta |
-
-A config é copiada para `~/.config/conky/pride/` na primeira execução e **nunca é
-sobrescrita** por atualização de pacote. O que o pacote guarda em
-`/usr/share/conky-fedora-panel/` é a cópia intocada, usada só para restaurar.
-
-O tray também percebe um conky rodando a tua config **fora do serviço** (autostart antigo,
-ou lançado à mão) e avisa; ao ligar pelo menu ele assume o controle.
-
-## Requisitos
+## The tray icon
 
 | | |
 |---|---|
-| `conky` | ≥ 1.10 (sintaxe Lua); testado no 1.24 |
-| `python3-pyside6` | só para o ícone de bandeja |
-| Fonte | Terminus TTF — `ax86-terminus-ttf-fonts` no Fedora |
-| `lm_sensors` | temperaturas de placa, RPM das fans e tensões |
-| `nvidia-smi` | a seção GPU, se você tiver NVIDIA |
-| Bandeja | qualquer uma que fale StatusNotifierItem — KDE e a maioria das barras de Wayland |
+| **Panel** | turns it on and off; the icon reflects the state (in the wave styles the line goes flat when stopped) |
+| **Restart panel** | after editing the config |
+| **Start at login** | two separate switches, one for the panel and one for the tray itself |
+| **Icon** | seven styles: wave, card, gauge, bars, chip, pulse, dot |
+| **Color** | nine schemes |
+| **Edit config** | opens `~/.config/conky/pride/pride.conf` in your editor |
+| **Restore config** | goes back to the packaged version, keeping yours as `.bak` |
+| **Enable CPU power readings** | installs the RAPL udev rule via `pkexec` (only shown when missing) |
 
-## Documentação
+The config is copied to `~/.config/conky/pride/` on first run and is **never overwritten** by package updates. The copy in `/usr/share/conky-fedora-panel/` stays untouched and is only used for restoring.
 
-1. **[Construindo do zero](docs/01-construindo-do-zero.md)** — o passo a passo, da janela
-   vazia ao painel completo: sintaxe, alinhamento em pixels, barras, gráficos, e como
-   medir se cabe na tela.
-2. **[O que coletar e de onde](docs/02-o-que-coletar.md)** — catálogo das fontes de dado:
-   o que o conky já sabe ler sozinho e o que exige script.
-3. **[Armadilhas](docs/03-armadilhas.md)** — os problemas reais que apareceram montando
-   isso, com o diagnóstico e o conserto de cada um. É a parte que economiza mais tempo.
-4. **[O ícone de bandeja](docs/04-tray.md)** — como ele controla o painel, e como
-   desenhar ícones que se leem em 22px.
+The tray also notices a conky running your config **outside the service** (an old autostart, or launched by hand) and warns you; turning the panel on from the menu takes over control.
 
-## Este painel assume um hardware
+## Requirements
 
-Está calibrado para a máquina onde foi feito. Os pontos a trocar estão listados em
-[docs/01](docs/01-construindo-do-zero.md#adaptando-para-outro-hardware):
+| | |
+|---|---|
+| `conky` | ≥ 1.10 (Lua syntax); tested on 1.24 |
+| `python3-pyside6` | only for the tray icon |
+| Font | Terminus TTF (`ax86-terminus-ttf-fonts` on Fedora) |
+| `lm_sensors` | motherboard temperatures, fan RPM and voltages |
+| `nvidia-smi` | the GPU section, if you have NVIDIA |
+| Tray | any tray that speaks StatusNotifierItem: KDE and most Wayland bars |
 
-- CPU AMD (sensor `k10temp`) com 16 threads
-- GPU NVIDIA (via `nvidia-smi`)
-- Super I/O `nct6799` (temperaturas de placa e RPM das fans)
-- interface de rede `enp7s0`
-- montagens `/`, `/boot`, `/mnt/samsung-980pro`, `/mnt/ssd-kingston`
-- headset Corsair VOID (driver `hid-corsair-void`, kernel ≥ 6.13)
+## Documentation (in Portuguese)
 
-Nada disso é obrigatório: cada seção é independente e pode sair da config sem quebrar o
-resto.
+1. **[Building from scratch](docs/01-construindo-do-zero.md)**: step by step from an empty window to the full panel: syntax, pixel alignment, bars, graphs and how to check that it fits on screen.
+2. **[What to collect and where from](docs/02-o-que-coletar.md)**: catalog of data sources: what conky reads by itself and what needs a script.
+3. **[Pitfalls](docs/03-armadilhas.md)**: the real problems that came up while building this, with the diagnosis and fix for each one. This is the part that saves the most time.
+4. **[The tray icon](docs/04-tray.md)**: how it controls the panel, and how to draw icons that read well at 22px.
 
-## Licença
+## This panel assumes specific hardware
+
+It is calibrated for the machine it was built on. The spots to change are listed in [docs/01](docs/01-construindo-do-zero.md#adaptando-para-outro-hardware):
+
+- AMD CPU (`k10temp` sensor) with 16 threads
+- NVIDIA GPU (via `nvidia-smi`)
+- `nct6799` Super I/O (motherboard temperatures and fan RPM)
+- network interface `enp7s0`
+- mounts `/`, `/boot`, `/mnt/samsung-980pro`, `/mnt/ssd-kingston`
+- Corsair VOID headset (`hid-corsair-void` driver, kernel ≥ 6.13)
+
+None of it is mandatory: each section is independent and can be removed from the config without breaking the rest.
+
+## License
 
 MIT.
