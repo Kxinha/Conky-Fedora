@@ -2,7 +2,7 @@
 %global tray    conky-panel-tray
 
 Name:           %{appname}
-Version:        1.1.0
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Dense Conky system panel with a tray control icon
 
@@ -73,6 +73,8 @@ done
 # and turn the panel on from the tray menu.
 
 %changelog
+* Thu Dec 10 2026 Gabriel Marques Ferrarezi <110578985+gabrielmf1998@users.noreply.github.com> - 1.2.0-1
+- The tray looks for a new version every day and installs it from the menu.
 * Sat Aug 29 2026 Gabriel Marques Ferrarezi <110578985+gabrielmf1998@users.noreply.github.com> - 1.1.0-1
 - Add the tray control icon and ship packages.
 * Sat Aug 29 2026 Gabriel Marques Ferrarezi <110578985+gabrielmf1998@users.noreply.github.com> - 1.0.0-1
