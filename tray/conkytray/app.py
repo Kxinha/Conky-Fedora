@@ -8,7 +8,7 @@ from PySide6.QtCore import QSettings, QTimer, QUrl
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
-from . import icons, panel
+from . import __version__, icons, panel, selfupdate, updater
 
 POLL_MS = 4000
 TRAY_UNIT = "conky-panel-tray.service"
@@ -22,6 +22,11 @@ class Tray(QSystemTrayIcon):
         self.state = panel.State()
         panel.ensure_config()
 
+        self.updater = updater.Updater(
+            self, name=APP_NAME, package="conky-fedora-panel",
+            launcher="/usr/bin/conky-panel-tray", version=__version__,
+            github="Kxinha/Conky-Fedora", gitlab="kxinha/Conky-Fedora",
+            tray=self, script="install.sh")
         self._build_menu()
         self.activated.connect(self._on_activated)
 
@@ -117,6 +122,7 @@ class Tray(QSystemTrayIcon):
         self.menu.addAction(self.act_rapl)
 
         self.menu.addSeparator()
+        self.updater.add_to(self.menu)
         act_quit = QAction("Quit tray", self.menu)
         act_quit.triggered.connect(QApplication.quit)
         self.menu.addAction(act_quit)
@@ -256,4 +262,6 @@ def main() -> int:
         return 1
 
     tray = Tray()  # noqa: F841 — precisa continuar referenciado
-    return app.exec()
+    code = app.exec()
+    selfupdate.restart_if_wanted()
+    return code

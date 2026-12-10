@@ -8,7 +8,7 @@ set -euo pipefail
 
 NAME=conky-fedora-panel
 TRAY=conky-panel-tray
-VERSION=1.1.0
+VERSION=1.2.0
 RELEASE=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -17,7 +17,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 say() { printf '\033[1m==>\033[0m %s\n' "$*"; }
 
-mkdir -p "$DIST"
+rm -rf "$DIST"; mkdir -p "$DIST"
 
 say "packing the source tarball"
 SRCDIR="$WORK/$NAME-$VERSION"
@@ -27,6 +27,8 @@ cp -r "$ROOT"/{conky,tray,systemd,assets,packaging,docs,LICENSE,README.md,instal
 find "$SRCDIR" -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
 rm -f "$SRCDIR/packaging/build-packages.sh"
 tar -C "$WORK" -czf "$WORK/$NAME-$VERSION.tar.gz" "$NAME-$VERSION"
+
+cp "$WORK/$NAME-$VERSION.tar.gz" "$DIST/"
 
 # ── RPM ─────────────────────────────────────────────────────
 if command -v rpmbuild >/dev/null; then
@@ -97,6 +99,6 @@ LANG=C bsdtar "${TAROPTS[@]}" -cf - .PKGINFO .MTREE usr |
 say "Arch: $NAME-$VERSION-$RELEASE-any.pkg.tar.zst"
 
 cd "$DIST"
-sha256sum ./*.rpm ./*.pkg.tar.zst > SHA256SUMS 2>/dev/null || true
+sha256sum ./*.rpm ./*.pkg.tar.zst ./*.tar.gz > SHA256SUMS 2>/dev/null || true
 say "done. Artifacts in dist/:"
 ls -1sh "$DIST"

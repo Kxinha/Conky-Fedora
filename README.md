@@ -30,14 +30,14 @@ By CPU            PID       CPU%     MEM%      RES
 ### Fedora / Fedora KDE, Nobara and other RPM distros
 
 ```bash
-sudo dnf install ./conky-fedora-panel-1.1.0-1.fc46.noarch.rpm
+sudo dnf install ./conky-fedora-panel-1.2.0-1.fc46.noarch.rpm
 systemctl --user enable --now conky-panel-tray
 ```
 
 ### Arch, CachyOS, EndeavourOS, Manjaro
 
 ```bash
-sudo pacman -U ./conky-fedora-panel-1.1.0-1-any.pkg.tar.zst
+sudo pacman -U ./conky-fedora-panel-1.2.0-1-any.pkg.tar.zst
 systemctl --user enable --now conky-panel-tray
 ```
 
@@ -59,6 +59,12 @@ systemctl --user enable --now conky-fedora-panel
 ./install.sh              # installs into ~/.config and ~/.local, no root
 ./install.sh --remove
 ```
+
+### Updating
+
+The tray menu has **Check for updates**. When a new version is out it becomes
+**Update to X**: one click downloads it, checks its SHA256, installs it and
+restarts the app. It also looks once a day, which the menu can turn off.
 
 ### Building the packages
 
